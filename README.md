@@ -2,9 +2,11 @@
 
 A 6-month data science internship project. I use SQL and Python to find out why customers leave a telecom company, build a model that predicts who may leave next, and turn the results into recommendations the business can act on.
 
-Author:Samiksha Shinde
-Mentor:Chandani mam
-Duration:10 Dec 2026 to 9 Jun 2027 (26 weeks, 4 hours per day)
+Author: Samiksha Shinde
+
+Mentor: Chandani mam
+
+Duration: 10 Dec 2026 to 9 Jun 2027 (26 weeks, 4 hours per day)
 
 ---
 
