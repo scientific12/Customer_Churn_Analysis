@@ -12,8 +12,11 @@ The database has 7043 customers and the churn rate is 26% (1834 customers).the d
 ## 4. What I will find out
 I want to find out :
 1.Why the customer leaves the company,and which customer groups (contract type, tenure, payment method , charges )have highest churn
-2.Which customer may leave nect and with what probability ?
+
+2.Which customer may leave next and with what probability ?
+
 3.How much revenue is at high risk from high risk customer , and what company will do to keep them
+
 
 ## 5. What I will deliver
 At the end i will deliver the SQL script for analysis ,Jupyter notebook for Cleaning , modeling  and interpretation . A sql table holding each Customer's churn probability.Simple streamlit app showing risk , top customer and key drivers and final report and dashboard to predict how may be next.
