@@ -16,11 +16,11 @@ A telecom company is losing customers. About 1 in 4 customers has left (churned)
 
 ## 2. Goals
 
-1.Understand:find which customers churn and why, using SQL and exploratory analysis.
-2.Predict:estimate each customer's probability of churning with machine-learning models, and justify the final model.
-3.Act:save predictions in the database, list the highest-risk and highest-revenue customers, and recommend retention actions.
-4.Communicate:present the findings to a non-technical audience in a short report and slide deck.
-5.Engineer: deliver clean, documented, reproducible code.
+1. Understand: find which customers churn and why, using SQL and exploratory analysis.
+2. Predict: estimate each customer's probability of churning with machine-learning models, and justify the final model.
+3. Act: save predictions in the database, list the highest-risk and highest-revenue customers, and recommend retention actions.
+4. Communicate: present the findings to a non-technical audience in a short report and slide deck.
+5. Engineer: deliver clean, documented, reproducible code.
 
 ## 3. Data
 
@@ -29,7 +29,7 @@ A telecom company is losing customers. About 1 in 4 customers has left (churned)
 | Source | Synthetic practice data that imitates the structure of the public IBM/Telco Customer Churn dataset |
 | Size | 7,043 customers |
 | Churn share | About 26% (the data is imbalanced) |
-| Format | SQLite database: `data/churn.db` |
+| Format | SQLite database: `data/raw/churn.db` |
 | Target column | `churn` (`Yes` = left, `No` = stayed; `1` and `0` in the view) |
 
 Tables
@@ -58,7 +58,7 @@ See `docs/data_dictionary.md` for every column and `docs/er_diagram.md` for the 
 ```
 Customer_Churn_Analysis/
 ├── app/            Streamlit dashboard
-├── data/           churn.db (the database)
+├── data/           raw/churn.db (the database, created by a script)
 ├── docs/           problem statement, data dictionary, ER diagram
 ├── models/         saved trained models
 ├── notebooks/      cleaning, EDA, modeling, interpretation
@@ -75,33 +75,39 @@ Customer_Churn_Analysis/
 
 ## 6. How to run
 
-1.Clone the repository
+1. Clone the repository
 
 ```
-git clone https://github.com/YOUR-USERNAME/Customer_Churn_Analysis.git
+git clone https://github.com/scientific12/Customer_Churn_Analysis.git
 cd Customer_Churn_Analysis
 ```
 
-2.Create and activate a virtual environment (Windows)
+2. Create and activate a virtual environment (Windows)
 
 ```
 python -m venv venv
 venv\Scripts\activate
 ```
 
-3.Install the libraries
+3. Install the libraries
 
 ```
 python -m pip install -r requirements.txt
 ```
 
-4. Test the database connection
+4. Create the database
+
+```
+python scripts/02_generate_db.py
+```
+
+5. Test the database connection
 
 ```python
 import sqlite3
 import pandas as pd
 
-con = sqlite3.connect("data/churn.db")
+con = sqlite3.connect("data/raw/churn.db")
 df = pd.read_sql("SELECT * FROM customer_features", con)
 print(df.shape, df.churn.mean())
 ```
@@ -112,9 +118,9 @@ Expected output: `(7043, 21)` and a churn rate of about `0.26`.
 
 | Weeks | Phase | Output | Status |
 |---|---|---|---|
-| 1 | Setup and understanding | Repo, README, problem statement | In progress |
-| 2 | Database build | `sql/01_schema.sql`, `sql/02_load.py` | Not started |
-| 3 | SQL exploration | `sql/03_exploration.sql` | Not started |
+| 1 | Setup and understanding | Repo, README, problem statement | Done |
+| 2 | Database build | `sql/01_schema.sql`, `scripts/02_generate_db.py` | Done |
+| 3 | SQL exploration | `sql/03_exploration.sql` | In progress |
 | 4 | Advanced SQL | `sql/04_advanced.sql` | Not started |
 | 5 | SQL features | `sql/05_features_view.sql` | Not started |
 | 6 | SQL quality and performance | `sql/06_quality_checks.sql`, ER diagram | Not started |
@@ -127,11 +133,25 @@ Expected output: `(7043, 21)` and a churn rate of about `0.26`.
 | 21-24 | Second project (Olist) | RFM analysis and K-Means segmentation | Not started |
 | 25-26 | Reporting and hand-over | Final report, deck, README | Not started |
 
+## Progress
+
+- [x] Week 1: repository, folder structure, environment
+- [x] Week 1: problem statement and README (draft)
+- [x] Week 2: database build (schema, keys, indexes, load script)
+- [x] Week 2: SQL practice and 17 business queries
+- [ ] Week 3: SQL exploration (starts 24 December)
+
+## Status: Week 2 of 26 completed (database and SQL practice)
+
+## Next
+
+Week 3: SQL exploration of churn by contract, tenure, payment method and services.
+
 ## 8. Key results
 
 To be filled in as the project progresses.
 
-- Overall churn rate:
+- Overall churn rate: 26.0% (1,834 of 7,043 customers)
 - Main drivers of churn:
 - Final model and its recall, precision and PR-AUC:
 - Revenue at risk and expected saving from retention actions:
