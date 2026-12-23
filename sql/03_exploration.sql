@@ -96,7 +96,8 @@ ORDER by tenure_months DESC;
 SELECT c.customer_id,c.gender , c_l.churn from customers as c INNER join churn_labels as c_l
  on c.customer_id = c_l.customer_id
  LIMIT 20;
- 
+ -- Result: 20 sample rows showing customer_id, gender and churn --
+-- Meaning: Joining on customer_id links each customer to their churn outcome --
  
  -- QUERY 16:  Join customer, service and billing information for a sample of customers
  SELECT c.customer_id , c.gender, s.internet_service, s.tech_support , b.contract, b.tenure_months , b.monthly_charges 
