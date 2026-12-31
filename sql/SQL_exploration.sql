@@ -37,7 +37,7 @@ order by payment_method DESC;
 SELECT b.paperless_billing , 
 count(*) as total,
 sum(CASE WHEN c_l.churn ="Yes" THEN 1 ELSE 0 END) as total_churn ,
-round(100 * sum (CASE WHEN c_l.churn ="Yes" THEN 1 ELSE 0 END )/ count(*) , 1) AS churn_rate
+round(100.0 * sum (CASE WHEN c_l.churn ="Yes" THEN 1 ELSE 0 END )/ count(*) , 1) AS churn_rate
 from contracts_billing as b 
 INNER JOIN churn_labels as c_l on b.customer_id = c_l.customer_id 
 GROUP by b.paperless_billing 
@@ -223,7 +223,8 @@ WHERE c.customer_id = c_l.customer_id AND churn = "Yes");
 SELECT contract , count(*) as above_avg
 FROM contracts_billing as b
 where monthly_charges >(SELECT avg(monthly_charges) FROM contracts_billing
-WHERE contract = b.contract );
+WHERE contract = b.contract )
+GROUP BY contract;
 
 -- ===== Constraints (practice tables, real data is not changed) =====
 
@@ -240,7 +241,7 @@ INSERT INTO demo_customer (id, email, age)
 VALUES(1, "a@test.com",19 );
 
 INSERT INTO demo_customer (id, email, age) 
-VALUES(2 , "b@test", 20) ; -- UNIQUE 
+VALUES(2 , "a@test.com", 20) ; -- UNIQUE 
 
 INSERT INTO demo_customer (id, email, age) 
 VALUES (3, "c@test", 17); -- CHECK
@@ -268,7 +269,7 @@ SELECT * FROM demo_bill;
 DROP TABLE demo_bill ;
 DROP TABLE  demo_customer ;
 
--- Q25. LEFT JOIN: find customers with no churn label
+-- Q24. LEFT JOIN: find customers with no churn label
 SELECT count(*) as missing 
 FROM customers as c 
 LEFT JOIN churn_labels as c_l on c.customer_id= c_l.customer_id

@@ -120,8 +120,8 @@ Expected output: `(7043, 21)` and a churn rate of about `0.26`.
 |---|---|---|---|
 | 1 | Setup and understanding | Repo, README, problem statement | Done |
 | 2 | Database build | `sql/01_schema.sql`, `scripts/02_generate_db.py` | Done |
-| 3 | SQL exploration | `sql/03_exploration.sql` | In progress |
-| 4 | Advanced SQL | `sql/04_advanced.sql` | Not started |
+| 3 | SQL exploration | `sql/03_exploration.sql` | Done |
+| 4 | Advanced SQL | `sql/04_advanced.sql` | In progress |
 | 5 | SQL features | `sql/05_features_view.sql` | Not started |
 | 6 | SQL quality and performance | `sql/06_quality_checks.sql`, ER diagram | Not started |
 | 7 | Python cleaning | Notebook 01 | Not started |
@@ -139,22 +139,30 @@ Expected output: `(7043, 21)` and a churn rate of about `0.26`.
 - [x] Week 1: problem statement and README (draft)
 - [x] Week 2: database build (schema, keys, indexes, load script)
 - [x] Week 2: SQL practice and 17 business queries
-- [ ] Week 3: SQL exploration (starts 24 December)
+- [x] Week 3: SQL exploration (joins, CASE, subqueries, constraints)
+- [ ] Week 4: advanced SQL (31 Dec to 6 Jan)
 
-## Status: Week 2 of 26 completed (database and SQL practice)
+## Status: Week 3 of 26 completed (SQL exploration)
 
 ## Next
 
-Week 3: SQL exploration of churn by contract, tenure, payment method and services.
+Week 4: CTEs, window functions, views, indexes, triggers and stored procedures.
 
 ## 8. Key results
 
 To be filled in as the project progresses.
 
 - Overall churn rate: 26.0% (1,834 of 7,043 customers)
-- Main drivers of churn:
-- Final model and its recall, precision and PR-AUC:
-- Revenue at risk and expected saving from retention actions:
+- Contract: month-to-month 43.4%, one year 8.5%, two year 1.6%
+- Tenure: 52.3% in the first 12 months, 4.4% after 48 months
+- Internet service: fiber optic 38.1%, DSL 22.1%, no internet 5.9%
+- Payment method: electronic check is highest at 42.3%
+- Highest-risk group: month-to-month with fiber optic, 62.5%
+- Average monthly charge: 76.8 for churned customers, 59.7 for those who stayed
+- Final model and its recall, precision and PR-AUC: to be added after modeling
+- Revenue at risk and expected saving from retention actions: to be added after modeling
+
+These are patterns in synthetic data and do not prove cause.
 
 ## 9. Notes
 
